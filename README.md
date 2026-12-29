@@ -27,9 +27,10 @@ the application database. To use the full application with working accounts and 
 run the Node.js application on a server that supports Node.js and SQLite.
 
 The Pages workflow publishes the frontend in `public/` when changes are pushed to `main`.
-To enable it, open **Settings → Pages** in the repository and select **GitHub Actions** as the
-build and deployment source. The workflow enables the static preview only in its deployed
-artifact; running `npm start` continues to use the normal server-backed application.
+Select **Settings → Pages → GitHub Actions** to use that deployment. If Pages is still set to
+build from the `main` branch, the root `index.html` forwards visitors to the same static preview.
+The workflow enables preview mode only in its deployed artifact; running `npm start` continues
+to use the normal server-backed application.
 
 On the very first start **without** demo data, a Head Administrator account named `admin`
 is created. Its one-time temporary password is printed in the console, or set your own with
