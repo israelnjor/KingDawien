@@ -50,7 +50,7 @@ configured. Connect your SMTP relay there, or have an administrator issue a temp
 
 ## Demo data
 
-`npm run seed-demo` builds "Sankofa Publishing House Ltd (DEMO)". It contains about two years
+`npm run seed-demo` builds "KINGDAWEN Publishing House Ltd (DEMO)". It contains about two years
 of realistic activity: print runs, sales across all six channels, receipts, expenses, petty
 cash, bank transfers, royalties, depreciation, loans, a closed prior year, budgets and
 forecasts, plus four items waiting for approval. All of it is entered through the same

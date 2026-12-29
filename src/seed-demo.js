@@ -56,7 +56,7 @@ async function run() {
   for (const [k, name, kind, terms] of [
     ['printer1', 'Kente Press Printing Ltd', 'Printer', 45], ['printer2', 'Volta Offset Printers', 'Printer', 30], ['paper', 'Adinkra Paper Supplies', 'Materials', 30],
     ['ads', 'Gold Coast Media & Advertising', 'Marketing', 30], ['landlord', 'Osu Properties Ltd', 'Landlord', 0], ['ecg', 'Power Distribution Services', 'Utility', 14],
-    ['isp', 'Coastal Broadband', 'Internet', 14], ['freelance', 'Editorial Freelancers Collective', 'Editorial', 14], ['courier', 'SwiftMove Couriers', 'Transport', 14], ['insure', 'Sankofa Insurance Co.', 'Insurance', 30],
+    ['isp', 'Coastal Broadband', 'Internet', 14], ['freelance', 'Editorial Freelancers Collective', 'Editorial', 14], ['courier', 'SwiftMove Couriers', 'Transport', 14], ['insure', 'KINGDAWEN Insurance Co.', 'Insurance', 30],
   ]) sup[k] = (await post('/api/suppliers', { name, kind, payment_terms_days: terms, phone: '+233 30 000 0000', email: `${k}@example.com` })).id;
 
   const custSpec = [
@@ -231,7 +231,7 @@ async function run() {
   for (const t of ['journal_entries', 'sales_invoices', 'customer_receipts', 'expenses', 'supplier_payments', 'petty_cash_txns', 'petty_cash_counts', 'bank_txns', 'print_runs', 'stock_adjustments', 'inventory_movements', 'royalty_runs', 'royalty_accruals', 'royalty_payments', 'manual_journals', 'budgets', 'customers', 'suppliers', 'authors', 'titles', 'royalty_agreements'])
     db.run(`UPDATE ${t} SET is_demo=1`);
   db.setSetting('demo.active', true);
-  db.setSetting('company.name', 'Sankofa Publishing House Ltd (DEMO)');
+  db.setSetting('company.name', 'KINGDAWEN Publishing House Ltd (DEMO)');
   const je = db.one('SELECT COUNT(*) c FROM journal_entries').c;
   console.log(`Demo data created: ${je} journal entries from ${START} to ${END}.`);
   console.log('\nDemo sign-in accounts (change or remove before live use):');

@@ -129,7 +129,7 @@
     if (page === 'settings') {
       content.append(
         PHA.card('Demo company', h('div', { class: 'kv' },
-          h('div', null, 'Company'), h('div', null, 'Sankofa Publishing House Ltd (DEMO)'),
+          h('div', null, 'Company'), h('div', null, 'KINGDAWEN Publishing House Ltd (DEMO)'),
           h('div', null, 'Base currency'), h('div', null, 'Ghana cedi (GHS)'),
           h('div', null, 'Financial year'), h('div', null, 'January – December'),
           h('div', null, 'Mode'), h('div', null, 'Static read-only preview'))),
@@ -154,7 +154,7 @@
     const shell = h('div', { class: 'shell' },
       h('aside', { class: 'sidebar' },
         h('div', { class: 'brand' }, h('img', { src: './favicon.svg', alt: '' }),
-          h('div', null, 'Sankofa Publishing', h('small', null, 'Demo accounts preview'))),
+          h('div', null, 'KINGDAWEN Publishing', h('small', null, 'Demo accounts preview'))),
         h('nav', { class: 'nav' }, links)),
       h('div', { class: 'main' },
         h('div', { class: 'demo-banner' }, 'READ-ONLY DEMO · Fictional sample data · No login or backend required'),
