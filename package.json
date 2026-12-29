@@ -1,0 +1,14 @@
+{
+  "name": "publishing-house-accounts",
+  "version": "1.0.0",
+  "description": "Accounting management system for a publishing house: double-entry ledger, sales, expenses, petty cash, banking, inventory, royalties, budgets, reports and role-based access control.",
+  "private": true,
+  "main": "src/app.js",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/app.js",
+    "seed-demo": "node --disable-warning=ExperimentalWarning src/seed-demo.js",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.js"
+  },
+  "license": "UNLICENSED"
+}
