@@ -32,7 +32,7 @@
   function authLayout(box) {
     return h('div', { class: 'auth-page' },
       h('div', { class: 'auth-hero' },
-        h('div', { class: 'row' }, h('img', { src: '/favicon.svg', width: 40, height: 40, alt: '' }), h('strong', { style: { color: '#fff', fontSize: '16px' } }, 'Publishing House Accounts')),
+        h('div', { class: 'row' }, h('img', { src: './favicon.svg', width: 40, height: 40, alt: '' }), h('strong', { style: { color: '#fff', fontSize: '16px' } }, 'Publishing House Accounts')),
         h('div', null, h('h1', null, 'Complete financial control, from the daily sale to the annual plan.'),
           h('ul', null, h('li', null, 'Automatic double-entry bookkeeping'), h('li', null, 'Sales, expenses, petty cash and banking'), h('li', null, 'Inventory, print runs and author royalties'), h('li', null, 'Budgets, projections and 20 financial reports'))),
         h('div', { class: 'small', style: { color: '#93a3c6' } }, 'Amounts in Ghana cedis (GHS) · Every action is recorded in the audit trail')),
@@ -99,7 +99,7 @@
     const initials = me.user.full_name.split(/\s+/).map(x => x[0]).slice(0, 2).join('').toUpperCase();
     const content = h('div', { class: 'content', id: 'content' });
     const shellEl = h('div', { class: 'shell' },
-      h('aside', { class: 'sidebar' }, h('div', { class: 'brand' }, h('img', { src: '/favicon.svg', alt: '' }), h('div', null, me.company.name, h('small', null, 'Accounting Management System'))), h('nav', { class: 'nav' }, items)),
+      h('aside', { class: 'sidebar' }, h('div', { class: 'brand' }, h('img', { src: './favicon.svg', alt: '' }), h('div', null, me.company.name, h('small', null, 'Accounting Management System'))), h('nav', { class: 'nav' }, items)),
       h('div', { class: 'main' },
         me.demo ? h('div', { class: 'demo-banner' }, '⚠ Demonstration data is loaded. Records marked DEMO are samples, not company records. The Head Administrator can remove them under Settings → Demo data.') : null,
         h('header', { class: 'topbar' }, h('button', { class: 'btn small menu-btn', 'aria-label': 'Menu', onclick: () => shellEl.classList.toggle('nav-open') }, '☰'), h('div', { class: 'title', id: 'page-title' }), h('div', { class: 'spacer' }),
@@ -161,6 +161,9 @@
     else if (idleMs < limit - 60e3) { warned = false; if (Date.now() - PHA.lastActivity > 120e3) { PHA.get('/api/auth/me').catch(() => { }); } }
   }, 15e3);
 
-  window.addEventListener('hashchange', route);
-  boot();
+  if (window.PHA_STATIC_DEMO) PHA.showDemoPreview();
+  else {
+    window.addEventListener('hashchange', route);
+    boot();
+  }
 })();
